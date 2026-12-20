@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة عامة للمقرر</title>
+<meta name="claude:search" content="مراجعة عامة للمقرر: 60 سؤالاً بالعربية (صح وخطأ واختيار من متعدد) في مقدمة الذكاء الاصطناعي. يجيب المستخدم سؤالاً بعد سؤال ويرى صحة إجابته فوراً ثم نتيجته ومراجعة أخطائه، بوضع فاتح وداكن.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#eef2f5;--card:#fff;--tx:#10222f;--mut:#5d7080;--pri:#0e7c86;--prit:#fff;--ok:#1b8a4b;--okbg:#dff3e6;--bad:#c2362b;--badbg:#fbe4e1;--bd:#d6dee4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1820;--card:#14262f;--tx:#e6eef3;--mut:#93a8b6;--pri:#3cc0cc;--prit:#06242a;--ok:#4cc27d;--okbg:#17382a;--bad:#f0776d;--badbg:#3d1f1c;--bd:#27414e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1820;--card:#14262f;--tx:#e6eef3;--mut:#93a8b6;--pri:#3cc0cc;--prit:#06242a;--ok:#4cc27d;--okbg:#17382a;--bad:#f0776d;--badbg:#3d1f1c;--bd:#27414e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;font-size:18px}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;font-weight:800;margin:4px 0 14px;line-height:1.3}
+h2{font-size:22px;margin:0 0 12px}
+p{margin:0 0 14px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px}
+.btn{font:inherit;font-weight:700;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:12px 18px;cursor:pointer;min-height:48px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.btn.main{background:var(--pri);color:var(--prit);border-color:var(--pri)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chs{display:grid;gap:10px;margin:14px 0}
+.ch{display:flex;justify-content:space-between;align-items:center;text-align:right;width:100%}
+.ch small{color:var(--mut);font-weight:500}
+.ch.on{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+label.sw{display:flex;gap:10px;align-items:center;margin-top:10px;color:var(--mut);cursor:pointer}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--pri);border:1.5px solid var(--pri);border-radius:8px;padding:0 10px;margin-bottom:10px}
+.q{font-size:23px;font-weight:700;line-height:1.6;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:right;width:100%;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);font-weight:700}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--tx)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:700}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb span{display:block;font-weight:400;color:var(--tx);margin-top:4px}
+.score{font-size:64px;font-weight:800;line-height:1.1;color:var(--pri)}
+.rv{border-top:1px solid var(--bd);padding:14px 0}
+.rv b{display:block}.rv .a{color:var(--ok);font-weight:700}
+.rv .e{color:var(--mut);font-size:16px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T=(c,q,a)=>({c,q,tf:1,o:[{t:"صح",ok:!!a},{t:"خطأ",ok:!a}]});
+const M=(c,q,o)=>({c,q,o:o.map((t,i)=>({t,ok:i==0}))});
+const Q=[
+T(1,"ظهر مصطلح الذكاء الاصطناعي منذ عام 1955م.",1),
+T(1,"يوجد تعريف موحد للذكاء الاصطناعي متفق عليه على نطاق واسع.",0,"لا يوجد تعريف موحد، لاختلاف المنظور الذي يصف به كل شخص الذكاء الاصطناعي."),
+M(1,"من العالم الذي أثار السؤال: هل الآلة قادرة على التفكير؟",["آلان تورنج","آرثر صامويل","جوناثان شيفر","جون ماكارثي"]),
+T(1,"في عام 1997م هزم الإنسان الحاسوب لأول مرة في لعبة الشطرنج.",0,"العكس هو الصحيح: الحاسوب هو الذي هزم الإنسان."),
+M(1,"ماذا تعني كلمة «اصطناعي» في مصطلح الذكاء الاصطناعي؟",["ما صُنع بواسطة الإنسان","ما وُجد في الطبيعة","القدرة على اكتساب المعرفة","ما صنعته الآلة بنفسها فقط"]),
+M(1,"ما اسم الوعاء الإلكتروني الذي تُخزَّن فيه المعرفة في أنظمة الذكاء الاصطناعي؟",["قاعدة المعرفة","لوحة المفاتيح","شاشة العرض","وحدة المعالجة المركزية"]),
+T(1,"لغة بايثون Python من أكثر لغات البرمجة استخداماً في الذكاء الاصطناعي لأنها تمتاز بالبساطة.",1),
+M(1,"من الذي أنشأ لغة LISP؟",["جون ماكارثي","آلان تورنج","آرثر صامويل","جوناثان شيفر"],"أنشأها جون ماكارثي عام 1958، وهو الذي صاغ مصطلح الذكاء الاصطناعي."),
+T(1,"لغة C++ هي أبطأ لغة برمجة في العالم.",0,"لغة C++ هي أسرع لغة برمجة في العالم."),
+M(1,"لعبة الشطرنج ولعبة XO مثالان على أي نوع من الذكاء الاصطناعي؟",["الضعيف (المحدود)","القوي","الخارق","البشري"]),
+M(1,"أي نوع من الذكاء الاصطناعي يشابه ذكاء العقل البشري ويتخذ القرارات؟",["القوي","الضعيف","الخارق","التقليدي"],"الخارق هو الذي يتفوق على البشر في إنجاز المهام."),
+M(1,"ما مكون الذكاء الاصطناعي الذي يعني تحسين الأداء بناءً على الخبرة؟",["التعلم","الإدراك","الاستدلال","حل المشكلات"]),
+T(1,"الاستدلال الاستقرائي يعتمد على تكرار الأمثلة والتجارب للوصول إلى استنتاجات عامة.",1),
+M(1,"أي مكون يقوم بمسح البيئة المحيطة بأجهزة وأدوات حسية؟",["الإدراك","التعلم","الاستدلال","حل المشكلات"]),
+M(1,"أي من التالية مساعد صوتي يعمل بالذكاء الاصطناعي؟",["سيري Siri","الطابعة","الماسح الضوئي","لوحة المفاتيح"]),
+T(1,"يمكن جعل الآلات التي تعمل بالذكاء الاصطناعي تعمل على مدار الساعة دون فترات راحة.",1),
+T(1,"من سلبيات الذكاء الاصطناعي ارتفاع تكاليف إنشائه وصيانته.",1),
+M(1,"في البرمجة التقليدية، كيف يكون المدخل والمخرج؟",["معرّفان تماماً بالخوارزميات","غير معروفين في الغالب","عشوائيان في كل تشغيل","غير موجودين في البرنامج"]),
+T(2,"يفهم الحاسوب الرموز والأحرف التي يفهمها البشر مباشرة.",0,"الحاسوب لا يفهم رموز البشر، لذلك تُحوَّل البيانات إلى أرقام ثنائية."),
+T(2,"كلمة بت bit مأخوذة من مصطلح الرقم الثنائي Binary.",1),
+M(2,"كيف يُكتب العدد 2 في النظام الثنائي؟",["10","11","100","2"],"لا يوجد رقم 2 في النظام الثنائي، لذلك يُكتب اثنان 10."),
+M(2,"كيف يُكتب العدد 5 في النظام الثنائي؟",["101","100","110","111"]),
+M(2,"كم رمزاً تتضمن مجموعة ASCII الأصلية؟",["128 رمزاً","64 رمزاً","256 رمزاً","512 رمزاً"],"النسخة المطورة تستخدم 8 بتات وتمثل 256 حرفاً."),
+T(2,"يستخدم ASCII الأصلي 7 بتات لتمثيل كل حرف.",1),
+M(2,"أي تمثيل ثنائي يوافق الحرف A؟",["01000001","01001101","01001000","01100001"]),
+M(2,"ما اسم النقاط التي تتشكل منها الصور في الحاسوب؟",["البكسلات","الخوارزميات","الطبقات","العُقَد"]),
+T(2,"تعلم الآلة مجال فرعي من الذكاء الاصطناعي.",1),
+M(2,"ما الهدف من تعلم الآلة؟",["إنشاء برامج حاسوب تتعلم من البيانات","إنشاء أجهزة حاسوب أسرع من القديمة","إنشاء شبكات إنترنت أوسع من الحالية","إنشاء ألعاب حاسوب أكثر متعة"]),
+M(2,"ما أول خطوة من خطوات تعلم الآلة؟",["جمع البيانات","تدريب النموذج","تقييم النموذج","نمذجة البيانات"],"الترتيب: جمع البيانات، تجهيزها، النمذجة، التدريب، ثم التقييم."),
+M(2,"أي من التالية مثال على التصنيف Classification؟",["تصفية الرسائل غير المرغوب فيها","التنبؤ بسعر منزل","توقع الدخل السنوي لشخص","تجميع بيانات غير مسماة"]),
+M(2,"الانحدار Regression يُستخدم للتنبؤ بـ:",["أسعار المنازل","نوع الرسالة","صور الوجوه","نص الكلام"]),
+T(2,"خوارزمية التجميع Clustering من التعلم الخاضع للإشراف.",0,"التجميع من التعلم غير الخاضع للإشراف لأنه يستخدم بيانات غير مسماة."),
+T(2,"التعلم شبه الخاضع للإشراف مزيج من التعلم الخاضع وغير الخاضع للإشراف.",1),
+M(2,"ماذا تُسمى الخلايا العصبية في الشبكات العصبية الاصطناعية؟",["عُقَد Nodes","ملفات Files","كابلات Cables","شاشات Screens"]),
+T(2,"تتكون الشبكة العصبية الاصطناعية من طبقة واحدة فقط.",0,"تتكون من ثلاث طبقات أساسية: الإدخال والخفية والإخراج."),
+M(2,"كم خلية عصبية في طبقة الإدخال لصورة رقم بحجم 28×28 بكسل؟",["784 خلية","28 خلية","56 خلية","1000 خلية"],"28×28 يساوي 784، وكل خلية تقابل بكسلاً واحداً."),
+T(3,"الأنظمة الروبوتية محاولة لبناء أجهزة قادرة على إنجاز مهام عديدة.",1),
+T(3,"يجب أن يكون الروبوت على شكل إنسان دائماً.",0,"محاكاة شكل الإنسان ليست ضرورية."),
+M(3,"في أي مجال طورت اليابان روبوتات لمساعدة الناس؟",["العناية بكبار السن","صناعة الورق","تعليم الرياضيات","تصميم المباني"]),
+M(3,"أي من التالية مثال على النمط Pattern؟",["بصمة الإصبع","لوحة المفاتيح","الطابعة الملونة","كابل الشبكة"]),
+T(3,"التعرف على النمط يعني اكتشاف الفئة التي ينتمي إليها هذا النمط.",1),
+M(3,"ماذا تتيح الرؤية الحاسوبية للحاسوب؟",["أن يفسر الصور ومقاطع الفيديو","أن يسمع الأصوات ويحولها إلى نص","أن يميز الروائح ويحدد مصدرها","أن يلمس الأجسام ويحدد ملمسها"]),
+M(3,"أي مهمة في الرؤية الحاسوبية تحدد مواقع الكائنات وترسم مربعات حولها؟",["اكتشاف الكائنات","تصنيف الصور","تجزئة الصورة","إعادة بناء المشهد"]),
+T(3,"التعرف على الكلام هو تحويل الكلام المنطوق بصوت عالٍ إلى نص يمكن قراءته.",1),
+T(3,"التعرف على الصوت Voice Recognition يترجم الكلام إلى نص.",0,"الذي يترجم الكلام إلى نص هو التعرف على الكلام، أما التعرف على الصوت فيحدد صوت المستخدم فقط."),
+M(3,"أي تقنية تجعل المساعدين مثل Siri وAlexa يفهمون طلب المستخدم ويردون بلغة طبيعية؟",["معالجة اللغة الطبيعية NLP","الرؤية الحاسوبية","الأنظمة الروبوتية","ترميز ASCII"]),
+T(4,"يدرك الوكيل الذكي بيئته بالمحركات ويتجاوب معها بالمستشعرات.",0,"العكس: يدرك بيئته بالمستشعرات ويتجاوب معها بالمحركات."),
+T(4,"منظم الحرارة مثال على وكيل ذكي.",1),
+M(4,"ما المكونات الرئيسية الثلاثة للوكيل الذكي؟",["الإدراك والتفكير والتفاعل","الطباعة والتخزين والعرض","الإدخال والإخراج والطباعة","الشحن والتبريد والتشغيل"]),
+M(4,"ما الذي يحدد سلوك الوكيل الذكي؟",["دالة الوكيل Agent function","لون جهاز الوكيل","عدد مستخدمي الوكيل","وزن جهاز الوكيل"]),
+T(4,"وكيل ردة الفعل البسيطة يملك ذاكرة.",0,"هو أبسط الأنواع ويستخدم الإدراك الحالي فقط دون ذاكرة."),
+M(4,"أي وكيل يفاضل بين عدة طرق للوصول إلى الهدف ويختار الأكثر فائدة؟",["الوكيل القائم على التفضيل","وكيل ردة الفعل البسيطة","وكيل ذو هدف معين","وكيل يعتمد على نموذج"]),
+M(4,"أي عنصر في وكيل التعلم يعطي ملاحظات عن جودة أداء الوكيل؟",["الناقد Critic","عنصر التعلم","عنصر الأداء","مولّد المشكلة"]),
+T(4,"في البيئة الساكنة لا تتغير البيئة أثناء اتخاذ القرار، مثل لعبة الشطرنج.",1),
+T(4,"الوكيل العقلاني هو الوكيل الذي يتصرف بشكل صحيح.",1),
+M(4,"أي خاصية تعني أن الوكيل يؤدي مهامه دون مساعدة من المستخدم؟",["الاستقلالية","المقدرة على المشاركة","ضبط الأداء","براعة الاتصال"]),
+T(5,"برمج آرثر صامويل أول إصدار من لعبة الداما عام 1952.",1),
+M(5,"ما اسم البرنامج الذي فاز ببطولة العالم أمام البشر في لعبة الداما؟",["Chinook","Pluribus","Phoenix","Belle"],"Pluribus برنامج بوكر، وChinook هو أول برنامج يفوز ببطولة العالم البشرية."),
+M(5,"كم حركة ممكنة للاعب الأبيض في بداية لعبة الشطرنج؟",["20 حركة","16 حركة","4 حركات","32 حركة"],"16 حركة للبيادق و4 حركات للأحصنة."),
+T(5,"في لعبة البوكر تبقى أوراق الخصم مغلقة، لذلك تُعد من ألعاب المعلومات الناقصة.",1)
+];
+const CH=["مدخل إلى الذكاء الاصطناعي","الأدوات والطرق","الحدود والتطبيقات","الوكلاء الأذكياء","الذكاء الاصطناعي في الألعاب"];
+const app=document.getElementById("app");
+let sel=0,shuffle=false,list=[],i=0,score=0,wrong=[],locked=false;
+const sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const cnt=c=>Q.filter(q=>!c||q.c==c).length;
+
+function home(){
+  app.innerHTML=`<h1>اختبار مقدمة في الذكاء الاصطناعي</h1><p>${Q.length} سؤالاً بين صح وخطأ واختيار من متعدد. تظهر الإجابة الصحيحة بعد كل سؤال.</p>
+  <div class="card"><h2>ماذا تريد أن تختبر؟</h2><div class="chs" id="chs"></div>
+  <label class="sw"><input type="checkbox" id="shf" ${shuffle?"checked":""}> ترتيب عشوائي للأسئلة</label>
+  <div class="row"><button class="btn main" id="go">ابدأ الاختبار</button></div></div>`;
+  const chs=document.getElementById("chs");
+  [["كل الفصول",0],...CH.map((n,k)=>[`الفصل ${["الأول","الثاني","الثالث","الرابع","الخامس"][k]}: ${n}`,k+1])].forEach(([n,c])=>{
+    const b=document.createElement("button");b.className="btn ch"+(sel==c?" on":"");
+    b.innerHTML=`<span>${n}</span><small>${cnt(c)} سؤالاً</small>`;
+    b.onclick=()=>{sel=c;home()};chs.appendChild(b)});
+  document.getElementById("shf").onchange=e=>shuffle=e.target.checked;
+  document.getElementById("go").onclick=()=>start(Q.filter(q=>!sel||q.c==sel));
+}
+function start(items){
+  list=shuffle?sh(items):items.slice();i=0;score=0;wrong=[];show();
+}
+function show(){
+  const q=list[i];locked=false;
+  const opts=q.tf?q.o:sh(q.o);
+  app.innerHTML=`<h1>مراجعة عامة للمقرر</h1><div class="top"><span>السؤال ${i+1} من ${list.length}</span><span>الصحيح: ${score}</span></div>
+  <div class="bar"><i style="width:${i/list.length*100}%"></i></div>
+  <div class="card"><p class="q" style="color:var(--tx)">${q.q}</p><div class="opts" id="o"></div><div id="fb"></div></div>`;
+  const o=document.getElementById("o");
+  opts.forEach(x=>{const b=document.createElement("button");b.className="opt";b.textContent=x.t;b.onclick=()=>pick(q,x,b,opts);o.appendChild(b)});
+}
+function pick(q,x,b,opts){
+  if(locked)return;locked=true;
+  const bs=[...document.querySelectorAll(".opt")];
+  bs.forEach((el,k)=>{el.disabled=true;if(opts[k].ok)el.classList.add("ok")});
+  if(!x.ok)b.classList.add("bad");
+  if(x.ok)score++;else wrong.push(q);
+  const last=i==list.length-1;
+  document.getElementById("fb").innerHTML=`<div class="fb ${x.ok?"ok":"bad"}">${x.ok?"إجابة صحيحة":"إجابة خاطئة"}${q.e?`<span>${q.e}</span>`:""}</div>
+  <div class="row"><button class="btn main" id="nx">${last?"عرض النتيجة":"السؤال التالي"}</button></div>`;
+  const nx=document.getElementById("nx");nx.focus();
+  nx.onclick=()=>{i++;last?end():show()};
+}
+function end(){
+  const p=Math.round(score/list.length*100);
+  const msg=p>=90?"ممتاز، أنت متمكن من المادة.":p>=70?"جيد جداً، راجع الأخطاء وستتقنها.":p>=50?"مستوى جيد، تحتاج إلى مراجعة بعض الأجزاء.":"راجع الفصول ثم أعد المحاولة.";
+  const rv=wrong.map(q=>{const a=q.o.find(x=>x.ok).t;return `<div class="rv"><b>${q.q}</b><span class="a">الإجابة الصحيحة: ${a}</span>${q.e?`<div class="e">${q.e}</div>`:""}</div>`}).join("");
+  app.innerHTML=`<h1>مراجعة عامة للمقرر</h1><div class="card"><div class="score">${score} / ${list.length}</div><h2>${p}%</h2><p>${msg}</p>
+  <div class="row"><button class="btn main" id="again">إعادة الاختبار</button>${wrong.length?`<button class="btn" id="redo">إعادة الأسئلة الخاطئة (${wrong.length})</button>`:""}</div></div>
+  ${wrong.length?`<div class="card" style="margin-top:14px"><h2>مراجعة الأخطاء</h2>${rv}</div>`:""}`;
+  const all=list.slice(),w=wrong.slice();
+  document.getElementById("again").onclick=()=>start(all);
+  const r=document.getElementById("redo");if(r)r.onclick=()=>start(w);
+  
+}
+start(Q);
+</script>
+</body>
+</html>
